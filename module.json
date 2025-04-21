@@ -1,0 +1,33 @@
+{
+	"id": "aeris-damage-vignette",
+	"name": "aeris-damage-vignette",
+	"title": "Aeris Damage Vignette",
+	"description": "A vignette which intensifies as the controlled token loses HP.",
+	"version": "VERSION_TAG",
+	"authors": [
+		{
+			"name": "Robin Chand",
+			"discord": "robxnlifts"
+		}
+	],
+	"esmodules": ["main.bundle.js"],
+	"styles": ["assets/main.css"],
+	"socket": true,
+	"compatibility": {
+		"minimum": "12",
+		"verified": "12"
+	},
+	"manifest": "https://robxnlifts.gitlab.io/aeris-damage-vignette/module.json",
+	"download": "https://gitlab.com/api/v4/projects/69148620/packages/generic/aeris-damage-vignett/VERSION_TAG/aeris-damage-vignett-VERSION_TAG.zip",
+	"relationships": {
+		"systems": [
+			{
+				"id": "dnd5e",
+				"type": "system",
+				"compatibility": {
+					"minimum": "4.1.0"
+				}
+			}
+		]
+	}
+}

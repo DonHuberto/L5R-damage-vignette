@@ -1,0 +1,15 @@
+#damage-vignette {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	pointer-events: none;
+	background: radial-gradient(
+		ellipse at center,
+		rgba(255, 0, 0, 0) 50%,
+		rgba(255, 0, 0, 0.4) 100%
+	);
+	opacity: 0;
+	z-index: -1;
+}
