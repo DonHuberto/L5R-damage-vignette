@@ -12,7 +12,6 @@
 	],
 	"esmodules": ["main.bundle.js"],
 	"styles": ["assets/main.css"],
-	"socket": true,
 	"compatibility": {
 		"minimum": "12",
 		"verified": "12"

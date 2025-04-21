@@ -12,10 +12,6 @@ export default defineConfig({
 		viteStaticCopy({
 			targets: [
 				{
-					src: "icons",
-					dest: "",
-				},
-				{
 					src: "module.json",
 					dest: "",
 				},
