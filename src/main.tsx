@@ -8,7 +8,9 @@ Hooks.once("init", function () {
 });
 
 Hooks.once("ready", () => {
-	const reactRoot = document.createElement("react-root");
+	const reactRoot = document.createElement(
+		"aeris-damage-vignette-react-root"
+	);
 
 	const root = ReactDOM.createRoot(document.body.appendChild(reactRoot));
 	root.render(
