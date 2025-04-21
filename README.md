@@ -24,4 +24,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## Support
 
-If you encounter any issues or have feedback, feel free to reach out to me on **Discord**: `@robxnlifts`.
+If you encounter any issues or have feedback, feel free to reach out to me on **Discord**: `@robxnlifts`, or join my [discord server](https://discord.gg/9ccXvfrFBW) which has a specific channel for this module.
