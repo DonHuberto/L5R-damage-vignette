@@ -70,7 +70,6 @@ export const DamageVignetteWrapper: React.FC = () => {
 		timelineRef.current = gsap.timeline();
 
 		timelineRef.current.to(vignetteRef.current, {
-			y: 100,
 			opacity: 0,
 			duration: 0.5,
 			ease: "back.in(1.7)",

@@ -2,6 +2,10 @@
 
 A Foundry VTT module that applies a background vignette as the controlled token loses HP (D&D5e)
 
+## Feature Demo
+
+![Feature Demo](assets/damage-vignette-demo.mp4)
+
 ## Installation
 
 1. Copy the manifest URL: https://robxnlifts.gitlab.io/aeris-damage-vignette/module.json

@@ -15,9 +15,9 @@ export function registerEnableVignetteSetting() {
 }
 
 export function isVignetteEnabled(): boolean {
-	return (
-		getGame()
-			?.settings.storage.get("client")
-			?.getItem(`${MODULE_ID}.${ENABLED_VIGNETTE_SETTING}`) === "true"
-	);
+	const value =
+		game.settings?.storage.get("client")?.[
+			"aeris-damage-vignette.enableVignette"
+		];
+	return value !== "false";
 }
