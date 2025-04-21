@@ -21,6 +21,8 @@ A Foundry VTT module that applies a background vignette as the controlled token 
 
 -   **Foundry VTT**: Version 12
 -   **DnD5e**: Version 4.x
+-   **Requires**:
+    -   Color Picker
 
 ## License
 

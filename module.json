@@ -27,6 +27,13 @@
 					"minimum": "4.1.0"
 				}
 			}
+		],
+		"requires": [
+			{
+				"id": "color-picker",
+				"type": "module",
+				"compatibility": {}
+			}
 		]
 	}
 }

@@ -1,6 +1,8 @@
 import type { Actor5e } from "dnd-types";
 import gsap from "gsap";
-import React, { useCallback, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { getVignetteColor } from "../../settings/color";
+import { getVignetteIntensity } from "../../settings/intensity";
 import "../styles/DamageVignette.css";
 
 interface DamageVignetteProps {
@@ -8,9 +10,29 @@ interface DamageVignetteProps {
 }
 
 export const DamageVignette: React.FC<DamageVignetteProps> = ({ actor }) => {
-	const hpTweenValue = useRef<number>(1);
+	const opacityTweenValue = useRef<number>(1);
 	const actorRef = useRef(actor);
 	const ref = useRef<HTMLDivElement>(null);
+
+	const [intensity, setIntensity] = useState<number>(() =>
+		getVignetteIntensity()
+	);
+	const [color, setColor] = useState<string>(() => getVignetteColor());
+
+	useEffect(() => {
+		const id = Hooks.on("closeSettingsConfig", () => {
+			setIntensity(getVignetteIntensity());
+			setColor(getVignetteColor());
+		});
+
+		return () => {
+			Hooks.off("closeSettingsConfig", id);
+		};
+	}, []);
+
+	useEffect(() => {
+		updateHP();
+	}, [intensity]);
 
 	useEffect(() => {
 		actorRef.current = actor;
@@ -19,38 +41,24 @@ export const DamageVignette: React.FC<DamageVignetteProps> = ({ actor }) => {
 
 	const updateOpacity = useCallback(() => {
 		if (!ref.current) return;
-		const actorHPPercent = hpTweenValue.current;
 
-		ref.current.style.opacity = (0.6 * (1 - actorHPPercent)).toString();
-	}, []);
+		ref.current.style.opacity = (opacityTweenValue.current ?? 0).toString();
+	}, [intensity]);
 
 	const updateHP = (newHPValue?: number) => {
 		const updatedActor = actorRef.current;
-		if (updatedActor) {
-			const hpMax: number = updatedActor.system.attributes.hp?.max ?? 10;
-			const hpValue: number | undefined =
-				newHPValue ?? updatedActor.system.attributes.hp?.value ?? 0;
+		const hpMax = updatedActor?.system.attributes.hp?.max ?? 10;
+		const hpValue =
+			newHPValue ?? updatedActor?.system.attributes.hp?.value ?? 0;
+		const newHPPercent = hpValue > hpMax ? 1 : hpValue / hpMax;
+		const newOpacity = intensity * (1 - newHPPercent);
 
-			const newHPPercent = hpValue > hpMax ? 1 : hpValue / hpMax;
-
-			gsap.to(hpTweenValue, {
-				duration: 0.75,
-				ease: "power3.out",
-				current: newHPPercent,
-				onUpdate: () => {
-					updateOpacity();
-				},
-			});
-		} else {
-			gsap.to(hpTweenValue, {
-				duration: 0.75,
-				ease: "power3.out",
-				current: 1,
-				onUpdate: () => {
-					updateOpacity();
-				},
-			});
-		}
+		gsap.to(opacityTweenValue, {
+			duration: 0.75,
+			ease: "power3.out",
+			current: updatedActor ? newOpacity : 0,
+			onUpdate: updateOpacity,
+		});
 	};
 
 	useEffect(() => {
@@ -75,5 +83,13 @@ export const DamageVignette: React.FC<DamageVignetteProps> = ({ actor }) => {
 		};
 	}, []);
 
-	return <div ref={ref} id="damage-vignette" />;
+	return (
+		<div
+			ref={ref}
+			id="damage-vignette"
+			style={{
+				background: `radial-gradient(ellipse at center, transparent 50%, ${color} 100%)`,
+			}}
+		/>
+	);
 };
