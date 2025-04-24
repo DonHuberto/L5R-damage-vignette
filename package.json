@@ -1,46 +1,42 @@
 {
-	"name": "aeris-damage-vignette",
-	"version": "1.0.0",
-	"main": "src/index.ts",
-	"type": "module",
-	"sideEffects": false,
-	"scripts": {
-		"lint": "eslint . --ext .ts,.js",
-		"type-check": "tsc --noEmit",
-		"build": "npm run type-check && vite build",
-		"ci": "vite build"
-	},
-	"keywords": [],
-	"author": "",
-	"license": "ISC",
-	"dependencies": {
-		"@vitejs/plugin-react": "^4.3.1",
-		"gsap": "^3.12.5",
-		"list": "^2.0.19",
-		"react": "^18.3.1",
-		"react-dom": "^18.3.1"
-	},
-	"devDependencies": {
-		"@eslint/js": "^9.22.0",
-		"@foundryvtt/foundryvtt-cli": "^1.0.3",
-		"@types/dompurify": "^3.2.0",
-		"@types/node": "^20.14.12",
-		"@types/react": "^18.3.3",
-		"@types/react-dom": "^18.3.0",
-		"archiver": "^7.0.1",
-		"dnd-types": "gitlab:robxnlifts/dnd-types#dnd5e",
-		"dompurify": "^3.2.3",
-		"eslint": "^9.22.0",
-		"eslint-plugin-react": "^7.37.4",
-		"eslint-plugin-react-hooks": "^5.2.0",
-		"fvtt-types": "git+https://github.com/League-of-Foundry-Developers/foundry-vtt-types.git#documents-v2",
-		"globals": "^16.0.0",
-		"sass": "^1.80.4",
-		"typescript": "^5.5.4",
-		"typescript-eslint": "^8.26.1",
-		"vite": "^5.3.5",
-		"vite-plugin-static-copy": "^1.0.6",
-		"vite-plugin-svgr": "^4.2.0"
-	},
-	"description": ""
+    "name": "aeris-damage-vignette",
+    "version": "1.0.0",
+    "main": "src/index.ts",
+    "sideEffects": false,
+    "scripts": {
+        "lint": "eslint . --ext .ts,.js",
+        "type-check": "tsc --noEmit",
+        "build": "npm run type-check && vite build && node scripts/inject-id.js",
+        "build:rc": "npm run type-check && vite build && node scripts/inject-id.js",
+        "ci": "vite build && node scripts/inject-id.js",
+        "postbuild:rc": "dotenv -e .env -- sh -c 'rsync -avz --delete dist/ \"$DEPLOY_HOST_ALIAS:$DEPLOY_PATH\"'"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@vitejs/plugin-react": "^4.3.1",
+        "gsap": "^3.12.5",
+        "list": "^2.0.19",
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1"
+    },
+    "devDependencies": {
+        "dotenv-cli": "^8.0.0",
+        "@eslint/js": "^9.22.0",
+        "@foundryvtt/foundryvtt-cli": "^1.0.3",
+        "@types/node": "^20.14.12",
+        "@types/react": "^18.3.3",
+        "@types/react-dom": "^18.3.0",
+        "dnd-types": "gitlab:robxnlifts/dnd-types#dnd5e",
+        "eslint": "^9.22.0",
+        "eslint-plugin-react": "^7.37.4",
+        "eslint-plugin-react-hooks": "^5.2.0",
+        "fvtt-types": "git+https://github.com/League-of-Foundry-Developers/foundry-vtt-types.git#documents-v2",
+        "typescript": "^5.5.4",
+        "typescript-eslint": "^8.26.1",
+        "vite": "^5.3.5",
+        "vite-plugin-static-copy": "^1.0.6"
+    },
+    "description": ""
 }

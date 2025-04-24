@@ -1,39 +1,39 @@
 {
-	"id": "aeris-damage-vignette",
-	"name": "aeris-damage-vignette",
-	"title": "Aeris Damage Vignette",
-	"description": "A vignette which intensifies as the controlled token loses HP.",
-	"version": "VERSION_TAG",
-	"authors": [
-		{
-			"name": "Robin Chand",
-			"discord": "robxnlifts"
-		}
-	],
-	"esmodules": ["main.bundle.js"],
-	"styles": ["assets/main.css"],
-	"compatibility": {
-		"minimum": "12",
-		"verified": "12"
-	},
-	"manifest": "https://robxnlifts.gitlab.io/aeris-damage-vignette/module.json",
-	"download": "https://gitlab.com/api/v4/projects/69148620/packages/generic/aeris-damage-vignette/VERSION_TAG/aeris-damage-vignette-VERSION_TAG.zip",
-	"relationships": {
-		"systems": [
-			{
-				"id": "dnd5e",
-				"type": "system",
-				"compatibility": {
-					"minimum": "4.1.0"
-				}
-			}
-		],
-		"requires": [
-			{
-				"id": "color-picker",
-				"type": "module",
-				"compatibility": {}
-			}
-		]
-	}
+    "id": "ID_PLACEHOLDER",
+    "name": "aeris-damage-vignette",
+    "title": "Aeris Damage Vignette",
+    "description": "A vignette which intensifies as the controlled token loses HP.",
+    "version": "VERSION_TAG",
+    "authors": [
+        {
+            "name": "Robin Chand",
+            "discord": "robxnlifts"
+        }
+    ],
+    "esmodules": ["main.bundle.js"],
+    "styles": ["assets/main.css"],
+    "compatibility": {
+        "minimum": "12",
+        "verified": "12"
+    },
+    "manifest": "https://robxnlifts.gitlab.io/ID_PLACEHOLDER/module.json",
+    "download": "https://gitlab.com/api/v4/projects/PROJECT_ID/packages/generic/ID_PLACEHOLDER/VERSION_TAG/ID_PLACEHOLDER-VERSION_TAG.zip",
+    "relationships": {
+        "systems": [
+            {
+                "id": "dnd5e",
+                "type": "system",
+                "compatibility": {
+                    "minimum": "4.1.0"
+                }
+            }
+        ],
+        "requires": [
+            {
+                "id": "color-picker",
+                "type": "module",
+                "compatibility": {}
+            }
+        ]
+    }
 }
