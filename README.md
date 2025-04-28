@@ -1,6 +1,8 @@
 # Aeris Damage Vignette
 
-A Foundry VTT module that applies a background vignette as the controlled token loses HP (D&D5e)
+A Foundry VTT module that applies a dynamic vignette effect as the controlled token loses HP.
+
+Fully system-agnostic - the HP Value and Max HP property paths can be configured in the module settings for compatibility with any game system.
 
 ## Feature Demo
 
@@ -16,11 +18,15 @@ A Foundry VTT module that applies a background vignette as the controlled token 
     4. The Manifest URL text box is at the bottom of the new window
 3. Click **install**. Install any other dependencies that are required.
 4. Open your world and activate the **Aeris Damage Vignette** module.
+5. **Set up the HP Value and Max HP Paths**:
+    - Open **Settings → Configure Settings → Module Settings → Aeris Damage Vignette**.
+    - Set the correct property paths for your system:
+        - For D&D5e, the defaults (`system.attributes.hp.value` and `system.attributes.hp.max`) should work.
+        - For other systems (e.g., Pathfinder, custom systems), adjust the paths accordingly.
 
 ## Compatibility
 
 -   **Foundry VTT**: Version 12
--   **DnD5e**: Version 4.x
 -   **Requires**:
     -   Color Picker
 
