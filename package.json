@@ -7,9 +7,11 @@
         "lint": "eslint . --ext .ts,.js",
         "type-check": "tsc --noEmit",
         "build": "npm run type-check && vite build && node scripts/inject-id.js",
-        "build:rc": "npm run type-check && vite build && node scripts/inject-id.js",
+        "deploy:rc": "npm run type-check && vite build && node scripts/inject-id.js",
+        "deploywin:rc": "vite build && node scripts/inject-id.js",
         "ci": "vite build && node scripts/inject-id.js",
-        "postbuild:rc": "dotenv -e .env -- sh -c 'rsync -avz --delete dist/ \"$DEPLOY_HOST_ALIAS:$DEPLOY_PATH\"'"
+        "postdeploy:rc": "dotenv -e .env -- sh -c 'rsync -avz --delete dist/ \"$DEPLOY_HOST_ALIAS:$DEPLOY_PATH\"'",
+        "postdeploywin:rc": "dotenv -e .env -- cmd /C \"scp -r dist/. %DEPLOY_HOST_ALIAS%:%DEPLOY_PATH%\""
     },
     "keywords": [],
     "author": "",

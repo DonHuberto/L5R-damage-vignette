@@ -19,15 +19,6 @@
     "manifest": "https://robxnlifts.gitlab.io/ID_PLACEHOLDER/module.json",
     "download": "https://gitlab.com/api/v4/projects/PROJECT_ID/packages/generic/ID_PLACEHOLDER/VERSION_TAG/ID_PLACEHOLDER-VERSION_TAG.zip",
     "relationships": {
-        "systems": [
-            {
-                "id": "dnd5e",
-                "type": "system",
-                "compatibility": {
-                    "minimum": "4.1.0"
-                }
-            }
-        ],
         "requires": [
             {
                 "id": "color-picker",
