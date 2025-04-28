@@ -49,9 +49,21 @@ export const DamageVignette: React.FC<DamageVignetteProps> = ({ actor }) => {
         ref.current.style.opacity = (opacityTweenValue.current ?? 0).toString();
     }, [intensity]);
 
+    const tweenRef = useRef<gsap.core.Tween | null>(null);
+
     const updateHP = (newHPValue?: number) => {
+        tweenRef.current?.kill();
+
         const updatedActor = actorRef.current;
-        if (!updatedActor) return;
+        if (!updatedActor) {
+            tweenRef.current = gsap.to(opacityTweenValue, {
+                duration: 0.75,
+                ease: "power3.out",
+                current: 0,
+                onUpdate: updateOpacity,
+            });
+            return;
+        }
 
         const hpPath = getGame().settings.get(MODULE_ID, HP_PATH_VALUE_SETTING);
         const hpMaxPath = getGame().settings.get(
@@ -71,7 +83,7 @@ export const DamageVignette: React.FC<DamageVignetteProps> = ({ actor }) => {
             hpMax === 0 ? 1 : hpValue > hpMax ? 1 : hpValue / hpMax;
         const newOpacity = intensity * (1 - newHPPercent);
 
-        gsap.to(opacityTweenValue, {
+        tweenRef.current = gsap.to(opacityTweenValue, {
             duration: 0.75,
             ease: "power3.out",
             current: updatedActor ? newOpacity : 0,
