@@ -5,6 +5,7 @@ declare module "fvtt-types/configuration" {
         "aeris-damage-vignette.color": string | undefined;
         "aeris-damage-vignette.hpPathValue": string | undefined;
         "aeris-damage-vignette.hpPathMax": string | undefined;
+        "aeris-damage-vignette.prioritiseCharacterToken": boolean;
     }
     interface Storage {
         "aeris-damage-vignette.enableVignette": boolean | undefined;
