@@ -21,7 +21,7 @@
 		"noFallthroughCasesInSwitch": true,
 		"noUncheckedSideEffectImports": true,
 
-		"types": ["fvtt-types", "dnd-types"]
+		"types": ["fvtt-types"]
 	},
 	"include": ["src/**/*", "vite.config.mts"]
 }

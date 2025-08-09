@@ -1,30 +1,30 @@
 {
-    "id": "ID_PLACEHOLDER",
-    "name": "aeris-damage-vignette",
-    "title": "Aeris Damage Vignette",
-    "description": "A vignette which intensifies as the controlled token loses HP.",
-    "version": "VERSION_TAG",
-    "authors": [
-        {
-            "name": "Robin Chand",
-            "discord": "robxnlifts"
-        }
-    ],
-    "esmodules": ["main.bundle.js"],
-    "styles": ["assets/main.css"],
-    "compatibility": {
-        "minimum": "12",
-        "verified": "12"
-    },
-    "manifest": "https://robxnlifts.gitlab.io/ID_PLACEHOLDER/module.json",
-    "download": "https://gitlab.com/api/v4/projects/PROJECT_ID/packages/generic/ID_PLACEHOLDER/VERSION_TAG/ID_PLACEHOLDER-VERSION_TAG.zip",
-    "relationships": {
-        "requires": [
-            {
-                "id": "color-picker",
-                "type": "module",
-                "compatibility": {}
-            }
-        ]
-    }
+	"id": "ID_PLACEHOLDER",
+	"name": "aeris-damage-vignette",
+	"title": "Aeris Damage Vignette",
+	"description": "A vignette which intensifies as the controlled token loses HP.",
+	"version": "VERSION_TAG",
+	"authors": [
+		{
+			"name": "Robin Chand",
+			"discord": "robxnlifts"
+		}
+	],
+	"esmodules": ["main.bundle.js"],
+	"styles": ["assets/main.css"],
+	"compatibility": {
+		"minimum": "13",
+		"verified": "13.347"
+	},
+	"manifest": "https://robxnlifts.gitlab.io/ID_PLACEHOLDER/module.json",
+	"download": "https://gitlab.com/api/v4/projects/PROJECT_ID/packages/generic/ID_PLACEHOLDER/VERSION_TAG/ID_PLACEHOLDER-VERSION_TAG.zip",
+	"relationships": {
+		"requires": [
+			{
+				"id": "color-picker",
+				"type": "module",
+				"compatibility": {}
+			}
+		]
+	}
 }

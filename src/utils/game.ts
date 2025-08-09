@@ -1,12 +1,10 @@
-import type { User5e, UserId } from "dnd-types";
-
 /**
  * Ensures the game instance is initialized before returning it.
  * @throws {Error} If the game instance is not initialized.
  * @returns {Game} The active game instance.
  */
 export function getGame(): Game {
-	if (!(game instanceof Game)) {
+	if (!(game instanceof foundry.Game)) {
 		throw new Error("The game instance is not initialized yet!");
 	}
 	return game;
@@ -16,7 +14,7 @@ export function getGame(): Game {
  * Retrieves all active users in the game.
  * @returns {User[]} An array of active users.
  */
-export function getActiveUsers(): User5e[] {
+export function getActiveUsers(): User.Implementation[] {
 	return getGame().users?.filter((user) => user.active) ?? [];
 }
 
@@ -24,14 +22,14 @@ export function getActiveUsers(): User5e[] {
  * Retrieves the currently active GM in the game.
  * @returns {User | null} The active GM user, or null if not found.
  */
-export function getActiveGM(): User5e | null {
+export function getActiveGM(): User.Implementation | null {
 	return getGame().users?.find((user) => user.isGM && user.active) || null;
 }
 
-export function getUserId(): UserId {
+export function getUserId(): string {
 	const userId = getGame()?.userId;
 	if (!userId) throw new Error("Must be defined at runtime");
-	return userId as UserId;
+	return userId as string;
 }
 
 export function getUser(): User | null {
