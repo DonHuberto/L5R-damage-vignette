@@ -10,7 +10,7 @@ Fully system-agnostic - the HP Value and Max HP property paths can be configured
 
 ## Installation
 
-1. Copy the manifest URL: https://robxnlifts.gitlab.io/aeris-damage-vignette/module.json
+1. Copy the manifest URL: https://aeris-fvtt.gitlab.io/aeris-damage-vignette/module.json
 2. Paste the manifest URL at the bottom of the install module interface in foundry. This can be found by:
     1. Opening FoundryVTT
     2. Navigating to the **"Add-On-Modules"** tab
