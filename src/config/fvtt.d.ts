@@ -1,25 +1,27 @@
 declare module "fvtt-types/configuration" {
     interface SettingConfig {
-        "aeris-damage-vignette.enableVignette": boolean | undefined;
-        "aeris-damage-vignette.intensity": number | undefined;
-        "aeris-damage-vignette.color": string | undefined;
-        "aeris-damage-vignette.hpPathValue": string | undefined;
-        "aeris-damage-vignette.hpPathMax": string | undefined;
-        "aeris-damage-vignette.prioritiseCharacterToken": boolean;
+        "l5r-damage-vignette.enableVignette": boolean;
+        "l5r-damage-vignette.positiveColor": string;
+        "l5r-damage-vignette.negativeColor": string;
+        "l5r-damage-vignette.strifeIcon": string;
+        "l5r-damage-vignette.fatigueIcon": string;
+        "l5r-damage-vignette.voidIcon": string;
+        "l5r-damage-vignette.statusDelay": number;
+        "l5r-damage-vignette.stackDelay": number;
+        "l5r-damage-vignette.duration": number;
     }
     interface Storage {
-        "aeris-damage-vignette.enableVignette": boolean | undefined;
-        "aeris-damage-vignette.intensity": number | undefined;
-        "aeris-damage-vignette.color": string | undefined;
-        "aeris-damage-vignette.hpPathValue": string | undefined;
-        "aeris-damage-vignette.hpPathMax": string | undefined;
+        "l5r-damage-vignette.enableVignette": boolean;
+        "l5r-damage-vignette.positiveColor": string;
+        "l5r-damage-vignette.negativeColor": string;
+        "l5r-damage-vignette.statusDelay": number;
+        "l5r-damage-vignette.stackDelay": number;
+        "l5r-damage-vignette.duration": number;
     }
     interface WorldSettings {
-        "aeris-damage-vignette.enableVignette": boolean | undefined;
-        "aeris-damage-vignette.intensity": number | undefined;
-        "aeris-damage-vignette.color": string | undefined;
-        "aeris-damage-vignette.hpPathValue": string | undefined;
-        "aeris-damage-vignette.hpPathMax": string | undefined;
+        "l5r-damage-vignette.strifeIcon": string;
+        "l5r-damage-vignette.fatigueIcon": string;
+        "l5r-damage-vignette.voidIcon": string;
     }
 }
 export {};

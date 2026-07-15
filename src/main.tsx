@@ -8,8 +8,15 @@ Hooks.once("init", function () {
 });
 
 Hooks.once("ready", () => {
+	if (game.system?.id !== "l5r5e") {
+		ui.notifications?.error(
+			"L5R Resource Vignette requires the l5r5e game system."
+		);
+		return;
+	}
+
 	const reactRoot = document.createElement(
-		"aeris-damage-vignette-react-root"
+		"l5r-damage-vignette-react-root"
 	);
 
 	const root = ReactDOM.createRoot(document.body.appendChild(reactRoot));

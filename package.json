@@ -1,32 +1,29 @@
 {
-	"name": "aeris-damage-vignette",
+	"name": "l5r-damage-vignette",
 	"version": "1.0.0",
-	"main": "src/index.ts",
+	"type": "module",
 	"sideEffects": false,
 	"scripts": {
 		"lint": "eslint . --ext .ts,.js",
+		"test": "node scripts/test-resources.mjs",
 		"type-check": "tsc --noEmit",
-		"build": "npm run type-check && vite build && node scripts/inject-id.js",
-		"deploy:rc": "npm run type-check && vite build && node scripts/inject-id.js",
-		"deploywin:rc": "vite build && node scripts/inject-id.js",
-		"ci": "vite build && node scripts/inject-id.js",
-		"postdeploy:rc": "dotenv -e .env -- sh -c 'rsync -avz --delete dist/ \"$DEPLOY_HOST_ALIAS:$DEPLOY_PATH\"'",
-		"postdeploywin:rc": "dotenv -e .env -- cmd /C \"scp -r dist/. %DEPLOY_HOST_ALIAS%:%DEPLOY_PATH%\""
+		"build": "npm run type-check && vite build",
+		"ci": "npm run lint && npm test && npm run build"
 	},
-	"keywords": [],
-	"author": "",
-	"license": "ISC",
+	"keywords": ["foundry-vtt", "l5r5e", "strife", "fatigue", "void-points"],
+	"author": "DonHuberto",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/DonHuberto/L5R-damage-vignette.git"
+	},
 	"dependencies": {
-		"@vitejs/plugin-react": "^4.3.1",
-		"gsap": "^3.12.5",
-		"list": "^2.0.19",
 		"react": "^18.3.1",
 		"react-dom": "^18.3.1"
 	},
 	"devDependencies": {
-		"dotenv-cli": "^8.0.0",
 		"@eslint/js": "^9.22.0",
-		"@foundryvtt/foundryvtt-cli": "^1.0.3",
+		"@vitejs/plugin-react": "^4.3.1",
 		"@types/node": "^20.14.12",
 		"@types/react": "^18.3.3",
 		"@types/react-dom": "^18.3.0",
@@ -39,5 +36,5 @@
 		"vite": "^5.3.5",
 		"vite-plugin-static-copy": "^1.0.6"
 	},
-	"description": ""
+	"description": "Foundry VTT 14 resource-change notifications for the DonHuberto L5R5e system."
 }

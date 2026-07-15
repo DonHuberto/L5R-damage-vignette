@@ -13,6 +13,14 @@ export default defineConfig({
                     src: "module.json",
                     dest: "",
                 },
+                {
+                    src: "assets/icons",
+                    dest: "assets",
+                },
+                {
+                    src: "LICENSE.txt",
+                    dest: "",
+                },
             ],
         }),
     ],

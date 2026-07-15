@@ -1,6 +1,7 @@
 node_modules/
 .vscode
 dist
+release
 .DS_Store
 testing
 pnpm-lock.yaml

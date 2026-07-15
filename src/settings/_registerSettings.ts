@@ -1,15 +1,9 @@
-import { registerColorSetting } from "./color";
 import { registerEnableVignetteSetting } from "./enableVignette";
-import { registerHpMaxPathSetting } from "./hpPathMaxSetting";
-import { registerHpValuePathSetting } from "./hpPathValueSetting";
-import { registerIntensitySetting } from "./intensity";
-import { registerCharacterTokenSetting } from "./prioritiseCharacterToken";
+import { registerAppearanceSettings } from "./appearance";
+import { registerTimingSettings } from "./timing";
 
 export function registerSettings() {
     registerEnableVignetteSetting();
-    registerColorSetting();
-    registerIntensitySetting();
-    registerHpValuePathSetting();
-    registerHpMaxPathSetting();
-    registerCharacterTokenSetting();
+    registerAppearanceSettings();
+    registerTimingSettings();
 }

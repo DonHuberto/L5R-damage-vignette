@@ -1,29 +1,37 @@
 {
-    "id": "ID_PLACEHOLDER",
-    "name": "aeris-damage-vignette",
-    "title": "Aeris Damage Vignette",
-    "description": "A vignette which intensifies as the controlled token loses HP.",
-    "version": "VERSION_TAG",
+    "id": "l5r-damage-vignette",
+    "title": "L5R Resource Vignette",
+    "description": "Animated token notifications for Strife, Fatigue, and Void Point changes in the DonHuberto L5R5e system.",
+    "version": "1.0.0",
     "authors": [
         {
             "name": "Robin Chand",
             "discord": "robxnlifts"
+        },
+        {
+            "name": "DonHuberto",
+            "url": "https://github.com/DonHuberto"
         }
     ],
     "esmodules": ["main.bundle.js"],
     "styles": ["assets/main.css"],
     "compatibility": {
-        "minimum": "13",
-        "verified": "13.347"
+        "minimum": "14",
+        "verified": "14",
+        "maximum": "14"
     },
-    "manifest": "https://aeris-fvtt.gitlab.io/ID_PLACEHOLDER/module.json",
-    "download": "https://gitlab.com/api/v4/projects/PROJECT_ID/packages/generic/ID_PLACEHOLDER/VERSION_TAG/ID_PLACEHOLDER-VERSION_TAG.zip",
+    "manifest": "https://github.com/DonHuberto/L5R-damage-vignette/releases/latest/download/module.json",
+    "download": "https://github.com/DonHuberto/L5R-damage-vignette/releases/download/v1.0.0/l5r-damage-vignette-v1.0.0.zip",
     "relationships": {
-        "requires": [
+        "systems": [
             {
-                "id": "color-picker",
-                "type": "module",
-                "compatibility": {}
+                "id": "l5r5e",
+                "type": "system",
+                "manifest": "https://raw.githubusercontent.com/DonHuberto/Nasze_L5R_FoundryVTT/refs/tags/v1.14.101/system/system.json",
+                "compatibility": {
+                    "minimum": "1.14.101",
+                    "verified": "1.14.101"
+                }
             }
         ]
     }

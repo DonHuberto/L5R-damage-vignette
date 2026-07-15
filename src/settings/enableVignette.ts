@@ -5,8 +5,8 @@ export const ENABLED_VIGNETTE_SETTING = "enableVignette";
 
 export function registerEnableVignetteSetting() {
 	getGame().settings.register(MODULE_ID, ENABLED_VIGNETTE_SETTING, {
-		name: "Enable vignette",
-		hint: "Enables the damage vignette",
+		name: "Enable resource vignettes",
+		hint: "Show Strife, Fatigue, and Void Point changes beside tokens.",
 		scope: "client",
 		config: true,
 		default: true,
@@ -15,9 +15,7 @@ export function registerEnableVignetteSetting() {
 }
 
 export function isVignetteEnabled(): boolean {
-	const value =
-		game.settings?.storage.get("client")?.[
-			"aeris-damage-vignette.enableVignette"
-		];
-	return value !== "false";
+	return Boolean(
+		getGame().settings.get(MODULE_ID, ENABLED_VIGNETTE_SETTING)
+	);
 }

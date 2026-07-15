@@ -1,10 +1,10 @@
 import "./globals.css";
-import { DamageVignetteWrapper } from "./ui/components/DamageVignetteWrapper";
+import { ResourceVignetteLayer } from "./ui/components/ResourceVignetteLayer";
 
 export const App = () => {
 	return (
-		<div className="aeris-damage-vignette-react">
-			<DamageVignetteWrapper />
+		<div className="l5r-damage-vignette-react">
+			<ResourceVignetteLayer />
 		</div>
 	);
 };
